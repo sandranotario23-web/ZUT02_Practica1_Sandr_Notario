@@ -3,6 +3,7 @@
     --color_negro: #000;
     --color_blanco: #fff;
     --color_gradiente: linear-gradient(to right, #00ff00, #ffff00);
+    --color_gris: rgb(196, 183, 183);
 }
 
 *{
@@ -13,8 +14,12 @@
 
 .contenedor_grid{
     display: grid;
-    grid-template-columns: 1fr 3fr;
-    grid-template-areas: "header header" "aside main" "footer footer";
+    grid-template-columns: 10% 90%;
+    grid-template-areas: "header header" 
+                        "aside main1" 
+                        "main2 main2"
+                        "footer footer";
+    grid-template-rows: 100px 90% auto auto;
     width: 100%;
 }
 
@@ -22,6 +27,7 @@ header{
     grid-area: header;
     width: 100%;
     height: 100px;
+    
 }
 
 .eslogan{
@@ -37,6 +43,7 @@ header{
     height: 70%;
     background-color: var(--color_header);
     color: var(--color_negro);
+    
 }
 
 .contenedor_header img{
@@ -56,15 +63,20 @@ header{
 
 .contenedor_header div:hover{
     color: var(--color_blanco);
+    cursor: pointer;
 }
 
 .contenedor_header div p:hover{
     text-decoration: underline;
+    cursor: pointer;
 }
 
 .idioma{
+    display: flex;
     position: relative;
-    
+    justify-content: center;
+    align-items: center;
+    height: 100%;
 }
 
 .idioma a{
@@ -80,6 +92,10 @@ header{
 .idioma:hover .menu_idiomas{
     display: flex;
     flex-direction: column;
+    gap: 5px;
+    width: 200px;
+    justify-content: center;
+    align-items: center;
 }
 
 .menu_idiomas{
@@ -87,6 +103,8 @@ header{
     position: absolute;
     background-color: var(--color_blanco);
     border: 5px solid var(--color_header);
+    top: 73px;
+    
 }
 
 .menu_idiomas img{
@@ -97,19 +115,78 @@ header{
 .menu_idiomas div{
     display: flex;
     gap: 10px;
-    margin: 5px 0;
+    padding: 5px;
+}
+
+.menu_idiomas:hover{
+    width: 100%;
+    justify-content: center;
+    align-items: center;
 }
 
 .menu_idiomas div:hover{
     background-color: var(--color_header);
+    cursor: pointer;
+    
 }
 
 aside{
     grid-area: aside;
 }
 
+.sidebar{
+    background-color: var(--color_gris);
+    text-align: center;
+    width: 150px;
+    
+    
+}
+
+.sidebar div h3{
+    margin: 10px;
+}
+
+.sidebar div li:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 main{
     grid-area: main;
+}
+
+.main{
+    background-color: var(--color_blanco);
+    color: var(--color_negro);
+}
+
+.contenedor_main1_1{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    margin: 50px;
+    width: 100%;
+    background-color: #ffff00;
+}
+
+.contenedor_promocion{
+    display: flex;
+    flex-direction: column;
+    gap: 100px;
+    background-color: #00ff00;
+    width: 50%;
+}
+
+.contenedor_main1_1 video{
+    width: 50%;
+}
+
+.contenedor_promocion button{
+    background-color: var(--color_header);
+    border-radius: 50px;
+    width: 150px;
+    height: 30px;
+    align-self: center;
 }
 
 footer{
